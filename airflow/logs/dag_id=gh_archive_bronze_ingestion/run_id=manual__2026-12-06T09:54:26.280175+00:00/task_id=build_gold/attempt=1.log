@@ -1,0 +1,18 @@
+{"timestamp":"2026-12-06T09:55:16.229076Z","level":"info","event":"DAG bundles loaded: dags-folder","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager","filename":"manager.py","lineno":179}
+{"timestamp":"2026-12-06T09:55:16.229706Z","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/run_full_pipeline.py","logger":"airflow.models.dagbag.BundleDagBag","filename":"dagbag.py","lineno":593}
+{"timestamp":"2026-12-06T09:55:16.235973Z","level":"info","event":"Stats instance was created in PID 16 but accessed in PID 1438. Re-initializing.","logger":"airflow.stats","filename":"stats.py","lineno":57}
+{"timestamp":"2026-12-06T09:55:17.924846Z","level":"info","event":"\u001b[0m09:55:17  Running with dbt=1.12.7","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:55:18.008952Z","level":"info","event":"\u001b[0m09:55:18  Registered adapter: postgres=1.11.0","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:55:18.207307Z","level":"info","event":"\u001b[0m09:55:18  Found 3 models, 15 data tests, 1 source, 478 macros","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:55:18.207939Z","level":"info","event":"\u001b[0m09:55:18","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:55:18.208099Z","level":"info","event":"\u001b[0m09:55:18  Concurrency: 4 threads (target='dev')","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:55:18.208147Z","level":"info","event":"\u001b[0m09:55:18","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:55:18.249761Z","level":"info","event":"\u001b[0m09:55:18  1 of 1 START sql view model analytics.gold_daily_repo_activity ................. [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:55:18.286694Z","level":"info","event":"\u001b[0m09:55:18  1 of 1 OK created sql view model analytics.gold_daily_repo_activity ............ [\u001b[32mCREATE VIEW\u001b[0m in 0.04s]","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:55:18.290499Z","level":"info","event":"\u001b[0m09:55:18","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:55:18.290672Z","level":"info","event":"\u001b[0m09:55:18  Finished running 1 view model in 0 hours 0 minutes and 0.08 seconds (0.08s).","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:55:18.306540Z","level":"info","event":"\u001b[0m09:55:18","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:55:18.306627Z","level":"info","event":"\u001b[0m09:55:18  \u001b[32mCompleted successfully\u001b[0m","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:55:18.306672Z","level":"info","event":"\u001b[0m09:55:18","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:55:18.306735Z","level":"info","event":"\u001b[0m09:55:18  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:55:19.310465Z","level":"info","event":"Done. Returned value was: None","logger":"airflow.task.operators.airflow.providers.standard.decorators.python._PythonDecoratedOperator","filename":"python.py","lineno":230}

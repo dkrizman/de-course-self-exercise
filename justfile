@@ -1,6 +1,6 @@
 # Start PostgreSQL and app
 up:
-    docker compose up -d --build db
+    docker compose up -d --build db airflow
     docker compose build app
 
 # Apply pending database migrations
