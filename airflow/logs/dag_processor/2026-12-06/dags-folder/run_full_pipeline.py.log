@@ -49,3 +49,4 @@
 {"timestamp":"2026-12-06T10:18:23.158116Z","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/run_full_pipeline.py","logger":"airflow.models.dagbag.BundleDagBag","filename":"dagbag.py","lineno":593}
 {"timestamp":"2026-12-06T10:18:53.532802Z","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/run_full_pipeline.py","logger":"airflow.models.dagbag.BundleDagBag","filename":"dagbag.py","lineno":593}
 {"timestamp":"2026-12-06T10:19:23.943476Z","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/run_full_pipeline.py","logger":"airflow.models.dagbag.BundleDagBag","filename":"dagbag.py","lineno":593}
+{"timestamp":"2026-12-06T10:19:54.332669Z","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/run_full_pipeline.py","logger":"airflow.models.dagbag.BundleDagBag","filename":"dagbag.py","lineno":593}
