@@ -1,6 +1,6 @@
 
 import subprocess
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from airflow.sdk import dag, task
 
@@ -32,8 +32,12 @@ def run_app(command: list[str]) -> None:
 @dag(
     dag_id="gh_archive_bronze_ingestion",
     start_date=datetime(2025, 1, 1),
-    schedule=None,
+    schedule="@hourly",
     catchup=False,
+    default_args={
+        "retries": 2,
+        "retry_delay": timedelta(minutes=2),
+    },
     tags=["bronze", "silver", "gold"],
 )
 def gh_archive_bronze_ingestion():
@@ -42,8 +46,19 @@ def gh_archive_bronze_ingestion():
     def ingest_bronze():
         run_app(["python", "-m", "main"])
 
+    def notify_task_failure(context):
+        task_instance = context["ti"]
+
+        print("TASK FAILURE NOTIFICATION")
+        print(f"DAG: {task_instance.dag_id}")
+        print(f"Task: {task_instance.task_id}")
+        print(f"Run ID: {task_instance.run_id}")
+        print(f"Error: {context.get('exception')}")
+
     @task
-    def build_silver():
+    def build_silver(on_failure_callback=notify_task_failure):
+        # raise Exception("Simulated temporary failure")
+    
         run_app([
             "dbt",
             "run",

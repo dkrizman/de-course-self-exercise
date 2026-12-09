@@ -8,7 +8,7 @@ from psycopg.types.json import Json
 from ingestion.gh_archive import load_events
 
 PIPELINE_NAME = "gh_archive_bronze"
-INITIAL_WINDOW = "2023-01-01-0"
+INITIAL_WINDOW = "2026-12-05-0"
 
 def ingest_window(connection, fail_after=None):
     prev_window = get_last_successful_window(connection, PIPELINE_NAME)

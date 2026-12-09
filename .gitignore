@@ -21,3 +21,5 @@ data/reports/
 
 dbt/target/
 dbt/logs/
+
+airflow/logs/

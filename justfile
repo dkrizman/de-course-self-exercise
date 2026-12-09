@@ -11,6 +11,9 @@ migrate:
 down:
     docker compose down
 
+reset:
+    docker compose down -v
+
 # Run Bronze ingestion
 ingest:
     docker compose run --rm app python -m main
