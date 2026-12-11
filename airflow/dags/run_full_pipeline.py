@@ -2,7 +2,7 @@
 import subprocess
 from datetime import datetime, timedelta
 
-from airflow.sdk import dag, task
+from airflow.sdk import dag, task, TaskGroup
 
 
 APP_IMAGE = "de-course-self-exercise-app"
@@ -55,33 +55,37 @@ def gh_archive_bronze_ingestion():
         print(f"Run ID: {task_instance.run_id}")
         print(f"Error: {context.get('exception')}")
 
-    @task
-    def build_silver(on_failure_callback=notify_task_failure):
-        # raise Exception("Simulated temporary failure")
     
-        run_app([
-            "dbt",
-            "run",
-            "--project-dir", DBT_PROJECT,
-            "--profiles-dir", DBT_PROFILES,
-            "--select", "path:models/silver",
-        ])
+    with TaskGroup(group_id="transform") as transform:
 
-    @task
-    def build_gold():
-        run_app([
-            "dbt",
-            "run",
-            "--project-dir", DBT_PROJECT,
-            "--profiles-dir", DBT_PROFILES,
-            "--select", "path:models/gold",
-        ])
+        @task
+        def build_silver(on_failure_callback=notify_task_failure):
+            run_app([
+                "dbt",
+                "run",
+                "--project-dir", DBT_PROJECT,
+                "--profiles-dir", DBT_PROFILES,
+                "--select", "path:models/silver",
+            ])
+
+        @task
+        def build_gold():
+            run_app([
+                "dbt",
+                "run",
+                "--project-dir", DBT_PROJECT,
+                "--profiles-dir", DBT_PROFILES,
+                "--select", "path:models/gold",
+            ])
+
+        silver = build_silver()
+        gold = build_gold()
+
+        silver >> gold
 
     bronze = ingest_bronze()
-    silver = build_silver()
-    gold = build_gold()
+    bronze >> transform
 
-    bronze >> silver >> gold
 
 
 gh_archive_bronze_ingestion()

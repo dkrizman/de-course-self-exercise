@@ -17,16 +17,6 @@ def connection():
         alembic_config.set_main_option("sqlalchemy.url", database_url)
         command.upgrade(alembic_config, "head")
 
-        alembic_config.set_main_option(
-            "sqlalchemy.url",
-            database_url,
-        )
-
-        command.upgrade(
-            alembic_config,
-            "head",
-        )
-
         connection = psycopg.connect(database_url.replace("postgresql+psycopg://", "postgresql://"))
         yield connection
 

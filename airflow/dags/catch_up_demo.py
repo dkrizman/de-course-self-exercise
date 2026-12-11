@@ -32,5 +32,9 @@ catchup_demo()
 
 # - TaskGroups
 # - Dynamic task mapping
+    # Understand dynamic task mapping.
+    # Create a small example using your GH Archive project.
+    # Map over a list of input windows.
+    # Observe the dynamically generated tasks in the Airflow UI.
 # - Parameters and DAG run configuration
 # - Managing concurrency

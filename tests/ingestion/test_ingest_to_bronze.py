@@ -57,6 +57,7 @@ def test_transaction_failure(mock_load_events, connection):
     with pytest.raises(RuntimeError):
         ingest_window(
             connection,
+            "2023-01-01-0",
             fail_after=2,
         )
     with connection.cursor() as cursor:
