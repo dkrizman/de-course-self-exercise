@@ -10,6 +10,8 @@ COPY pyproject.toml uv.lock ./
 COPY src/ ./src/
 COPY alembic/ ./alembic/
 COPY alembic.ini ./
+COPY dbt/ ./dbt/
+COPY .dbt/ .dbt/
 
 RUN uv sync --locked --no-dev
 

@@ -29,3 +29,40 @@ def set_last_successful_window(connection, pipeline_name, window):
             ),
         )
         # connection.commit()
+
+def set_window_success(connection, pipeline_name, window):
+    from datetime import datetime, timezone
+
+    with connection.cursor() as cursor:
+        cursor.execute(
+            """
+            INSERT INTO pipeline.pipeline_window_state
+                (pipeline_name, "window", status, updated_at)
+            VALUES (%s, %s, %s, %s)
+            ON CONFLICT (pipeline_name, "window") DO UPDATE
+                SET status = EXCLUDED.status,
+                    updated_at = EXCLUDED.updated_at;
+            """,
+            (
+                pipeline_name,
+                window,
+                "success",
+                datetime.now(timezone.utc),
+            ),
+        )
+
+def set_window_status(connection, pipeline_name, window, status):
+    from datetime import datetime, timezone
+
+    with connection.cursor() as cursor:
+        cursor.execute(
+            """
+            INSERT INTO pipeline.pipeline_window_state
+                (pipeline_name, "window", status, updated_at)
+            VALUES (%s, %s, %s, %s)
+            ON CONFLICT (pipeline_name, "window") DO UPDATE
+                SET status = EXCLUDED.status,
+                    updated_at = EXCLUDED.updated_at;
+            """,
+            (pipeline_name, window, status, datetime.now(timezone.utc)),
+        )

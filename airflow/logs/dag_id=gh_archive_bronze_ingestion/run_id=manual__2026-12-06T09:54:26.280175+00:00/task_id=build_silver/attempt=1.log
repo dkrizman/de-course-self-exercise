@@ -1,0 +1,20 @@
+{"timestamp":"2026-12-06T09:54:55.171848Z","level":"info","event":"DAG bundles loaded: dags-folder","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager","filename":"manager.py","lineno":179}
+{"timestamp":"2026-12-06T09:54:55.172297Z","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/run_full_pipeline.py","logger":"airflow.models.dagbag.BundleDagBag","filename":"dagbag.py","lineno":593}
+{"timestamp":"2026-12-06T09:54:55.178321Z","level":"info","event":"Stats instance was created in PID 16 but accessed in PID 1425. Re-initializing.","logger":"airflow.stats","filename":"stats.py","lineno":57}
+{"timestamp":"2026-12-06T09:54:56.812670Z","level":"info","event":"\u001b[0m09:54:56  Running with dbt=1.12.7","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:54:56.895041Z","level":"info","event":"\u001b[0m09:54:56  Registered adapter: postgres=1.11.0","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:54:57.086124Z","level":"info","event":"\u001b[0m09:54:57  Found 3 models, 15 data tests, 1 source, 478 macros","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:54:57.087031Z","level":"info","event":"\u001b[0m09:54:57","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:54:57.087104Z","level":"info","event":"\u001b[0m09:54:57  Concurrency: 4 threads (target='dev')","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:54:57.087147Z","level":"info","event":"\u001b[0m09:54:57","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:54:57.136922Z","level":"info","event":"\u001b[0m09:54:57  1 of 2 START sql view model analytics.stg_github_events ........................ [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:54:57.178342Z","level":"info","event":"\u001b[0m09:54:57  1 of 2 OK created sql view model analytics.stg_github_events ................... [\u001b[32mCREATE VIEW\u001b[0m in 0.04s]","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:54:57.178921Z","level":"info","event":"\u001b[0m09:54:57  2 of 2 START sql incremental model analytics.silver_github_events .............. [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:55:14.066203Z","level":"info","event":"\u001b[0m09:55:14  2 of 2 OK created sql incremental model analytics.silver_github_events ......... [\u001b[32mMERGE 1216311\u001b[0m in 16.89s]","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:55:14.071280Z","level":"info","event":"\u001b[0m09:55:14","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:55:14.071372Z","level":"info","event":"\u001b[0m09:55:14  Finished running 1 incremental model, 1 view model in 0 hours 0 minutes and 16.98 seconds (16.98s).","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:55:14.088450Z","level":"info","event":"\u001b[0m09:55:14","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:55:14.088653Z","level":"info","event":"\u001b[0m09:55:14  \u001b[32mCompleted successfully\u001b[0m","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:55:14.088715Z","level":"info","event":"\u001b[0m09:55:14","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:55:14.088810Z","level":"info","event":"\u001b[0m09:55:14  Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=2","logger":"task.stdout"}
+{"timestamp":"2026-12-06T09:55:15.179003Z","level":"info","event":"Done. Returned value was: None","logger":"airflow.task.operators.airflow.providers.standard.decorators.python._PythonDecoratedOperator","filename":"python.py","lineno":230}

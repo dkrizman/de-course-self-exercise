@@ -1,0 +1,12 @@
+gh_archive_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: db
+      user: pipeline
+      password: pipeline
+      port: 5432
+      dbname: pipeline
+      schema: analytics
+      threads: 4

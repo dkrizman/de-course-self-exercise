@@ -2,14 +2,16 @@ import os
 
 import psycopg
 
-from ingestion.ingest_to_bronze import ingest_window
+from ingestion.ingest_to_bronze import get_next_window, ingest_window
 
 
 def main() -> None:
     database_url = os.environ["DATABASE_URL"]
 
     with psycopg.connect(database_url) as connection:
-        ingest_window(connection)
+        window = get_next_window(connection)
+        print(f"Processing window: {window}")
+        ingest_window(connection, window)
 
 
 if __name__ == "__main__":

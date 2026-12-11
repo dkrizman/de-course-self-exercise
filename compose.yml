@@ -13,6 +13,7 @@ services:
 
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
 
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U pipeline -d pipeline"]
@@ -33,6 +34,42 @@ services:
       db:
         condition: service_healthy
 
+  
+  airflow:
+    build:
+      context: .
+      dockerfile: airflow/Dockerfile
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    working_dir: /app
+
+    environment:
+      PYTHONPATH: /app/src
+      DATABASE_URL: postgresql://pipeline:pipeline@db:5432/pipeline
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://pipeline:pipeline@db:5432/airflow
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"
+      
+
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - ./airflow/logs:/opt/airflow/logs
+      - ./airflow/config:/opt/airflow/config
+      - ./airflow/plugins:/opt/airflow/plugins
+      - .:/app
+      - /var/run/docker.sock:/var/run/docker.sock
+
+    ports:
+      - "8080:8080"
+
+    command: standalone
+
+
 volumes:
   postgres_data:
   app_venv:
+

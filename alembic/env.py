@@ -11,7 +11,13 @@ from alembic import context
 config = context.config
 
 
-database_url = os.environ["DATABASE_URL"]
+database_url = os.environ.get("DATABASE_URL")
+if database_url is None:
+    database_url = config.get_main_option("sqlalchemy.url")
+if database_url is None:
+    raise RuntimeError(
+        "Database URL is missing; set DATABASE_URL or sqlalchemy.url"
+    )
 
 # SQLAlchemy needs the psycopg 3 dialect explicitly.
 database_url = database_url.replace(
